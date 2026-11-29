@@ -14,7 +14,8 @@ import org.junit.Test
 class AgentToolRequirementsTest {
     @Test
     fun everyRegisteredToolHasExactlyOneRequirement() {
-        val tools = catalog(root = true)
+        // 目录全开（含定制的 ask_user），才能保证每个可能出现的工具都已登记要求。
+        val tools = catalog(root = true, askUser = true)
             .also { CharacterMemoryTools.appendSchemas(it) }
             .also { ImageGenToolCatalog.appendTo(it) }
         val executionOnly = setOf("input_text", "replace_text", "clear_text", "paste_text")
