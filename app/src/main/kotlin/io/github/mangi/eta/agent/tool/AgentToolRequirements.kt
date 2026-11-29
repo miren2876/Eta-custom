@@ -44,6 +44,8 @@ internal object AgentToolRequirements {
             "skills_list", "skills_read", "skills_read_resource", "skills_list_curated",
             "skills_inspect_github", "skills_install_from_github",
             "generate_image",
+            // 定制：提问卡片不依赖 root／无障碍／GUI，走会话内挂起等待。
+            "ask_user",
         )
         register(
             RootRequirement.PARTIAL,

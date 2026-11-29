@@ -25,6 +25,15 @@ class AgentToolRequirementsTest {
     }
 
     @Test
+    fun askUserToolIsRegisteredAndSurvivesProjection() {
+        val tools = catalog(root = true, askUser = true)
+        assertTrue("ask_user" in tools.names())
+        assertEquals(RootRequirement.NONE, AgentToolRequirements.rootRequirement("ask_user"))
+        assertTrue("ask_user" in AgentToolRequirements.project(tools, rootAvailable = true).names())
+        assertTrue("ask_user" in AgentToolRequirements.project(tools, rootAvailable = false).names())
+    }
+
+    @Test
     fun ordinaryCatalogDoesNotExposeCharacterMemoryTools() {
         assertTrue(catalog(root = true).names().none { it in CharacterMemoryTools.NAMES })
         assertTrue(catalog(root = true).names().none { it in ImageGenToolCatalog.names })
@@ -101,11 +110,11 @@ class AgentToolRequirementsTest {
             .unavailableCode("search_bills"))
     }
 
-    private fun catalog(root: Boolean) = AgentToolCatalog.build(
+    private fun catalog(root: Boolean, askUser: Boolean = false) = AgentToolCatalog.build(
         terminalTools = true, browserTools = true, deviceDirectTools = true,
         deviceSensitiveReadTools = true, deviceSensitiveActionTools = true,
         skillGitHubDiscovery = true, skillGitHubInstall = true, memoryTools = true,
-        capabilities = AgentToolCapabilities(rootAvailable = root),
+        capabilities = AgentToolCapabilities(rootAvailable = root, askUser = askUser),
     )
 
     private fun JSONArray.names(): Set<String> = (0 until length()).mapTo(linkedSetOf()) {
