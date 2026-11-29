@@ -26,6 +26,9 @@ class PrefsDefaultsTest {
                 Prefs.Keys.AGENT_SUBAGENT_ENABLED to true,
                 Prefs.Keys.AGENT_VIRTUAL_DISPLAY_ENABLED to true,
                 Prefs.Keys.AGENT_KEEP_SCREEN_ON_ENABLED to true,
+                // 定制：提问默认关，Linux 运行通知默认开。
+                Prefs.Keys.AGENT_ASK_USER to false,
+                Prefs.Keys.AGENT_LINUX_RUN_NOTIFICATION to true,
             ),
             Prefs.Keys.BOOLEAN_DEFAULTS,
         )
@@ -48,6 +51,8 @@ class PrefsDefaultsTest {
                 Prefs.Keys.AGENT_SUBAGENT_ENABLED,
                 Prefs.Keys.AGENT_VIRTUAL_DISPLAY_ENABLED,
                 Prefs.Keys.AGENT_KEEP_SCREEN_ON_ENABLED,
+                Prefs.Keys.AGENT_ASK_USER,
+                Prefs.Keys.AGENT_LINUX_RUN_NOTIFICATION,
             ),
             Prefs.Keys.LOCAL_AGENT_KEYS,
         )
