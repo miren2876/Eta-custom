@@ -452,6 +452,7 @@ private fun TopBarOverflowMenu(
 private fun titleForRoute(route: AppRoute?): String = when (route) {
     is AppRoute.Home, is AppRoute.Browser -> ""
     is AppRoute.Terminal -> stringResource(R.string.route_terminal)
+    is AppRoute.Scripts -> stringResource(R.string.route_scripts)
     is AppRoute.Tools -> stringResource(R.string.route_tools)
     is AppRoute.WebToolsSettings -> stringResource(R.string.web_tools_settings_title)
     is AppRoute.ImageGenSettings -> stringResource(R.string.image_gen_settings_title)

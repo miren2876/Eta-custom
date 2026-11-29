@@ -18,4 +18,5 @@
     <string name="execution_bg_cmd_failed">后台命令执行失败</string>
     <string name="execution_bg_cmd_open_hint">在终端的后台任务中查看状态和日志</string>
     <string name="execution_bg_cmd_exit_code">退出码 %1$d</string>
+    <string name="execution_chip_asking">等你回答</string>
 </resources>

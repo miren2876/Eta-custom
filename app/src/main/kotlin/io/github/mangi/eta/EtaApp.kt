@@ -1,5 +1,6 @@
 package io.github.mangi.eta
 
+import io.github.mangi.eta.agent.terminal.LinuxRunMonitor
 import android.app.Application
 import android.content.ComponentCallbacks2
 import android.os.Handler
@@ -35,6 +36,8 @@ class EtaApp : Application(), XposedServiceHelper.OnServiceListener {
             return
         }
         container = AppContainer(this).also(AppContainer::initialize)
+        // 定制：常驻进程采样，后台任务页的 CPU/内存数据来源。
+        LinuxRunMonitor.start(this)
         XposedServiceHelper.registerListener(this)
     }
 

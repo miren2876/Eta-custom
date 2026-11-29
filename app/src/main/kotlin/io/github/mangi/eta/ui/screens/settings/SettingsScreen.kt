@@ -33,6 +33,8 @@ import androidx.compose.material.icons.rounded.Mic
 import androidx.compose.material.icons.rounded.Palette
 import androidx.compose.material.icons.rounded.PictureInPictureAlt
 import androidx.compose.material.icons.rounded.PowerSettingsNew
+import androidx.compose.material.icons.rounded.Forum
+import androidx.compose.material.icons.rounded.Terminal
 import androidx.compose.material.icons.rounded.Psychology
 import androidx.compose.material.icons.rounded.Security
 import androidx.compose.material.icons.rounded.Settings
@@ -535,6 +537,15 @@ private fun SettingsPageContent(
                     startAction = { SettingsIcon(Icons.AutoMirrored.Rounded.MenuBook) },
                     onClick = { onNavigate(AppRoute.Memory) },
                 )
+                SwitchPref(
+                    context = context,
+                    prefs = agentPrefs,
+                    title = stringResource(R.string.settings_ask_user_title),
+                    summary = stringResource(R.string.settings_ask_user_summary),
+                    key = Prefs.Keys.AGENT_ASK_USER,
+                    icon = Icons.Rounded.Forum,
+                    history = enhancementHistory,
+                )
             }
         }
 
@@ -603,6 +614,20 @@ private fun SettingsPageContent(
                     title = stringResource(R.string.ui_linux_tool_environment_314d22),
                     startAction = { SettingsIcon(Icons.Rounded.Inventory2) },
                     onClick = { onNavigate(AppRoute.LinuxEnvironment) },
+                )
+                SwitchPref(
+                    context = context,
+                    prefs = agentPrefs,
+                    title = stringResource(R.string.settings_linux_run_notification),
+                    summary = stringResource(R.string.settings_linux_run_notification_summary),
+                    key = Prefs.Keys.AGENT_LINUX_RUN_NOTIFICATION,
+                    icon = Icons.Rounded.Terminal,
+                    history = enhancementHistory,
+                )
+                ArrowPreference(
+                    title = stringResource(R.string.route_scripts),
+                    startAction = { SettingsIcon(Icons.Rounded.Code) },
+                    onClick = { onNavigate(AppRoute.Scripts) },
                 )
             }
         }

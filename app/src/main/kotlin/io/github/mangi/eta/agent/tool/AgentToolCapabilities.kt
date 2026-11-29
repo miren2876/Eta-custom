@@ -9,6 +9,7 @@ import io.github.mangi.eta.agent.accessibility.AgentAccessibilityService
 import io.github.mangi.eta.agent.accessibility.AccessibilityProtectionClient
 import io.github.mangi.eta.agent.device.AgentNotificationHistoryService
 import io.github.mangi.eta.agent.device.RootAccessState
+import io.github.mangi.eta.config.Prefs
 import io.github.mangi.eta.agent.device.RootAccess
 import java.util.Locale
 import org.json.JSONArray
@@ -32,6 +33,8 @@ internal data class AgentToolCapabilities(
     val hotspotAvailable: Boolean = true,
     val nfcAvailable: Boolean = true,
     val nightLightAvailable: Boolean = true,
+    /** 定制：是否允许本轮向用户提问。 */
+    val askUser: Boolean = false,
 ) {
     fun unavailableCode(name: String): String? {
         if (name in setOf("get_flashlight", "set_flashlight") && !flashlightAvailable) return "DEVICE_UNSUPPORTED"
@@ -99,6 +102,7 @@ internal data class AgentToolCapabilities(
                 hotspotAvailable = Build.VERSION.SDK_INT >= 36,
                 nfcAvailable = context.packageManager.hasSystemFeature(PackageManager.FEATURE_NFC),
                 nightLightAvailable = context.resources.getIdentifier("config_nightDisplayAvailable", "bool", "android").let { it != 0 && context.resources.getBoolean(it) },
+                askUser = Prefs.isEnabled(Prefs.Keys.AGENT_ASK_USER),
             )
         }
     }

@@ -48,6 +48,12 @@ internal object Prefs {
         const val AGENT_AUTO_COMPACTION_ENABLED = "agent_auto_compaction_enabled"
         const val AGENT_SUBAGENT_ENABLED = "agent_subagent_enabled"
         const val AGENT_VIRTUAL_DISPLAY_ENABLED = "agent_virtual_display_enabled"
+
+        /** 定制：任务需要拍板时由模型发起提问（ask_user 工具）。 */
+        const val AGENT_ASK_USER = "agent_ask_user"
+
+        /** 定制：Linux 环境里有进程运行时是否显示运行通知。 */
+        const val AGENT_LINUX_RUN_NOTIFICATION = "agent_linux_run_notification"
         const val AGENT_KEEP_SCREEN_ON_ENABLED = "agent_keep_screen_on_enabled"
         const val AGENT_RUNTIME_CONFIG_JSON = "agent_runtime_config_json"
         const val AGENT_DISABLED_TOOLS_JSON = "agent_disabled_tools_json"
@@ -67,6 +73,8 @@ internal object Prefs {
             AGENT_AUTO_COMPACTION_ENABLED to true,
             AGENT_SUBAGENT_ENABLED to true,
             AGENT_VIRTUAL_DISPLAY_ENABLED to true,
+            AGENT_ASK_USER to false,
+            AGENT_LINUX_RUN_NOTIFICATION to true,
             AGENT_KEEP_SCREEN_ON_ENABLED to true,
         )
 
@@ -81,6 +89,8 @@ internal object Prefs {
             AGENT_AUTO_COMPACTION_ENABLED,
             AGENT_SUBAGENT_ENABLED,
             AGENT_VIRTUAL_DISPLAY_ENABLED,
+            AGENT_ASK_USER,
+            AGENT_LINUX_RUN_NOTIFICATION,
             AGENT_KEEP_SCREEN_ON_ENABLED,
         )
     }

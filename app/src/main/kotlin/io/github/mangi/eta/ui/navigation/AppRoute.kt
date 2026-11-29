@@ -15,6 +15,10 @@ sealed interface AppRoute : NavKey {
     @Serializable
     data object Terminal : AppRoute
 
+    /** 定制：Linux 后台任务管理页。 */
+    @Serializable
+    data object Scripts : AppRoute
+
     @Serializable
     data object Tools : AppRoute
 

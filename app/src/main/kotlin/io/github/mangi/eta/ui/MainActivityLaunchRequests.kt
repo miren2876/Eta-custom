@@ -32,9 +32,12 @@ internal data class MainActivityLaunchRequests(
     val sharedContent: IncomingShareRequest? = null,
     val speechSettings: Boolean = false,
     val terminal: Boolean = false,
+    /** 定制：Linux 运行通知点击直达「后台任务」页。 */
+    val tasks: Boolean = false,
 ) {
     fun accept(intent: Intent?): MainActivityLaunchRequests = when (intent?.action) {
         MainActivity.ACTION_OPEN_TERMINAL -> copy(terminal = true)
+        MainActivity.ACTION_OPEN_TASKS -> copy(tasks = true)
         ACTION_SPEECH_SETTINGS -> copy(speechSettings = true)
         MainActivity.ACTION_OPEN_CONVERSATION_ID -> copy(
             conversationId = intent.nonBlankExtra(MainActivity.EXTRA_CONVERSATION_ID),
@@ -76,6 +79,7 @@ internal data class MainActivityLaunchRequests(
             }
             putBoolean("speech_settings", speechSettings)
             putBoolean("terminal", terminal)
+            putBoolean("tasks", tasks)
         })
     }
 
@@ -110,6 +114,7 @@ internal data class MainActivityLaunchRequests(
                 } else null,
                 speechSettings = saved.getBoolean("speech_settings"),
                 terminal = saved.getBoolean("terminal"),
+                tasks = saved.getBoolean("tasks"),
             )
         }
     }

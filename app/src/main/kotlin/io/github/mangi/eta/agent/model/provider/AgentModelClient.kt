@@ -142,6 +142,7 @@ internal object AgentModelClient {
             roleplayContext = roleplayContext,
             executionContext = executionContext,
             extraSystemContext = extraSystemContext,
+            askUser = initialCapabilities.askUser,
         )
         if (rewriteReply) {
             messages.put(messages.length() - 1, AgentConversationCodec.userTextMessage(
@@ -167,6 +168,7 @@ internal object AgentModelClient {
             roleplayContext,
             executionContext,
             extraSystemContext,
+            initialCapabilities.askUser,
         ).length()
         fun toolsFor(capabilities: AgentToolCapabilities): JSONArray {
             if (rewriteReply) return JSONArray()
@@ -213,6 +215,7 @@ internal object AgentModelClient {
                     roleplayContext,
                     executionContext,
                     extraSystemContext,
+                    capabilities.askUser,
                 )
                 for (index in 0 until systemMessages.length()) {
                     messages.put(index, systemMessages.getJSONObject(index))

@@ -93,6 +93,7 @@ import io.github.mangi.eta.ui.screens.settings.ConversationTitleSettingsScreen
 import io.github.mangi.eta.ui.screens.skills.AgentSkillsScreen
 import io.github.mangi.eta.ui.screens.subagent.SubagentSettingsScreen
 import io.github.mangi.eta.ui.screens.terminal.LinuxEnvironmentScreen
+import io.github.mangi.eta.ui.screens.terminal.ScriptManagerScreen
 import io.github.mangi.eta.ui.screens.terminal.LinuxFilesScreen
 import io.github.mangi.eta.ui.screens.terminal.SharedFoldersScreen
 import io.github.mangi.eta.ui.screens.terminal.TerminalEntryScreen
@@ -146,6 +147,9 @@ fun AgentAppRoot(
     openSpeechSettings: Boolean = false,
     openTerminal: Boolean = false,
     onTerminalOpened: () -> Unit = {},
+    /** 定制：Linux 运行通知点击直达「后台任务」页。 */
+    openTasks: Boolean = false,
+    onTasksOpened: () -> Unit = {},
     onSpeechSettingsOpened: () -> Unit = {},
     onAssistantConversationOpened: (Boolean) -> Unit = {},
 ) {
@@ -163,6 +167,12 @@ fun AgentAppRoot(
         if (openTerminal) {
             if (backStack.lastOrNull() != AppRoute.Terminal) backStack.add(AppRoute.Terminal)
             onTerminalOpened()
+        }
+    }
+    LaunchedEffect(openTasks) {
+        if (openTasks) {
+            if (backStack.lastOrNull() != AppRoute.Scripts) backStack.add(AppRoute.Scripts)
+            onTasksOpened()
         }
     }
     val navigator = remember(backStack) { AgentNavigator(backStack) }
@@ -486,6 +496,12 @@ fun AgentAppRoot(
                             backStack.remove(route)
                             if (backStack.isEmpty()) backStack.add(AppRoute.Home)
                         }
+                    }
+                    entry<AppRoute.Scripts>(swipeDismiss = activeSwipeDismiss) {
+                        ScriptManagerScreen(
+                            store = appViewModel.scriptStore,
+                            onBack = ::popRoute,
+                        )
                     }
                     entry<AppRoute.Terminal>(swipeDismiss = activeSwipeDismiss) {
                         LaunchedEffect(Unit) { requestExecutionNotifications() }

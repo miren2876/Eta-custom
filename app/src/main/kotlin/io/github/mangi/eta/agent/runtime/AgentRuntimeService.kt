@@ -34,6 +34,7 @@ import io.github.mangi.eta.agent.overlay.AgentHapticFeedback
 import io.github.mangi.eta.agent.overlay.AgentOverlayPhase
 import io.github.mangi.eta.agent.overlay.AgentOverlayState
 import io.github.mangi.eta.agent.overlay.AgentOverlayStatus
+import io.github.mangi.eta.agent.prompt.AgentUserPrompt
 import io.github.mangi.eta.agent.overlay.AgentOverlayVisibilityPolicy
 import io.github.mangi.eta.agent.overlay.applyEvent
 import io.github.mangi.eta.agent.scheduler.ScheduledTaskRunContext
@@ -125,6 +126,8 @@ internal class AgentRuntimeService : Service(), LifecycleOwner, SavedStateRegist
             prefs.registerOnSharedPreferenceChangeListener(listener)
         }
         serviceScope.launch { guiControl.state.collect(::applyGuiControlState) }
+        // 定制：提问挂起/作答后都要重算状态，否则流体云会停在提问前的那一条。
+        serviceScope.launch { AgentUserPrompt.state.collect { publishExecutionState() } }
         serviceScope.launch {
             VirtualDisplayController.snapshots.collect { snapshot ->
                 if (overlayHost.updateVirtualDisplay(snapshot)) {
@@ -1076,6 +1079,9 @@ internal class AgentRuntimeService : Service(), LifecycleOwner, SavedStateRegist
         val allActiveRunsSilent = activeRuns.isNotEmpty() && visibleRuns.isEmpty() && owner == null
         val status = if (owner != null && guiState.userPaused) {
             AgentOverlayStatus.Paused
+        } else if (AgentUserPrompt.current() != null) {
+            // 定制：提问挂起期间 run 并没有在思考，状态与流体云都要显示「等你回答」。
+            AgentOverlayStatus.AskingUser
         } else {
             targetRun?.overlayState?.status
         }

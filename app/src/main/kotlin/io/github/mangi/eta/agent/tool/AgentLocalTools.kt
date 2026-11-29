@@ -104,6 +104,10 @@ internal class AgentLocalTools(
     private val lsposedAvailable: () -> Boolean = { EtaApp.serviceInstance != null },
     private val guiControl: GuiControlCoordinator.RunControl? = null,
     private val imageBudgetProvider: () -> ModelImageBudget = { ModelImageBudget.DEFAULT },
+    /** 定制：提问卡片注入点；为空时直接走 AgentUserPrompt.request。 */
+    private val askUserPrompt: ((JSONObject) -> String)? = null,
+    /** 本次 run 所属会话；提问卡片只在对应会话里显示。 */
+    private val askUserConversationId: String? = null,
     browserSession: AgentBrowserSession? = null,
 ) : AgentModelClient.ToolExecutor, AutoCloseable {
 
@@ -292,6 +296,7 @@ internal class AgentLocalTools(
                 "clear_text" -> guiTools.afterAction(guiTools.clearText(args))
                 "set_clipboard" -> textResult(guiTools.setClipboard(args))
                 "get_clipboard" -> textResult(guiTools.getClipboard())
+                "ask_user" -> askUser(args)
                 "paste_text" -> guiTools.afterAction(guiTools.pasteText(args))
                 "press_key" -> guiTools.afterAction(guiTools.pressKey(args))
                 "wait" -> textResult(guiTools.waitMs(args))
@@ -347,6 +352,22 @@ internal class AgentLocalTools(
                 result.copy(sensitive = true)
             }
         }
+
+    /** 向用户提问：设置开关关闭时直接回绝，避免模型以为能问却卡住。 */
+    private fun askUser(args: JSONObject): AgentModelClient.ToolResult {
+        if (!Prefs.isEnabled(Prefs.Keys.AGENT_ASK_USER)) {
+            return textResult(errorResult("ASK_USER_DISABLED", "请先在 设置 → 会话与记忆 里开启「不确定时向我提问」"))
+        }
+        val result = askUserPrompt?.invoke(args) ?: io.github.mangi.eta.agent.prompt.AgentUserPrompt.request(
+            context = context,
+            owner = browserRunId,
+            args = args,
+            conversationId = askUserConversationId,
+            timeoutMs = 30 * 60 * 1000L,
+            isCancelled = { closed.get() },
+        )
+        return textResult(result)
+    }
 
     private fun executeForegroundIntent(toolName: String, action: () -> JSONObject): JSONObject {
         fun execute(): JSONObject {

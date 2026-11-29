@@ -59,6 +59,7 @@ internal fun AgentHomeScreen(
                 AgentChatBody(
                     messages = state.messages,
                     modelPickerState = modelPickerState,
+                    conversationId = conversationKey,
                     topInset = topInset,
                     isCompacting = state.isCompacting,
                     isBranching = isBranching,

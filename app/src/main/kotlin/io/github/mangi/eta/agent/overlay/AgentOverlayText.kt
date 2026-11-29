@@ -16,6 +16,8 @@ internal sealed interface AgentOverlayStatus {
     data object RunFailed : AgentOverlayStatus
     data object GeneratingAnswer : AgentOverlayStatus
     data object Stopping : AgentOverlayStatus
+    /** 正在等用户回答 ask_user 提问：run 挂着但没在思考，别显示成思考中。 */
+    data object AskingUser : AgentOverlayStatus
     data object Paused : AgentOverlayStatus
     data object Continuing : AgentOverlayStatus
     data object Finishing : AgentOverlayStatus
@@ -37,6 +39,7 @@ internal fun AgentOverlayStatus.localizedText(resources: Resources): String = wh
     AgentOverlayStatus.RunFailed -> resources.getString(R.string.overlay_run_failed)
     AgentOverlayStatus.GeneratingAnswer -> resources.getString(R.string.overlay_generating_answer)
     AgentOverlayStatus.Stopping -> resources.getString(R.string.overlay_stopping)
+    AgentOverlayStatus.AskingUser -> resources.getString(R.string.overlay_asking_user)
     AgentOverlayStatus.Paused -> resources.getString(R.string.overlay_paused)
     AgentOverlayStatus.Continuing -> resources.getString(R.string.overlay_continuing)
     AgentOverlayStatus.Finishing -> resources.getString(R.string.overlay_finishing)

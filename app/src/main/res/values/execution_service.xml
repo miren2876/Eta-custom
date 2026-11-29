@@ -19,4 +19,5 @@
     <string name="execution_bg_cmd_failed">Background command failed</string>
     <string name="execution_bg_cmd_open_hint">View status and logs under background tasks in Terminal</string>
     <string name="execution_bg_cmd_exit_code">Exit code %1$d</string>
+    <string name="execution_chip_asking">Waiting for your answer</string>
 </resources>

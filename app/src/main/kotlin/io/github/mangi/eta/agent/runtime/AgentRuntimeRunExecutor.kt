@@ -209,6 +209,7 @@ internal class AgentRuntimeRunExecutor(
                 logger = AndroidAgentLogger,
                 browserRunId = request.runId,
                 browserSession = BrowserSessionRegistry.get(browserKey),
+                askUserConversationId = conversationId,
                 guiControl = guiRun,
                 imageBudgetProvider = {
                     io.github.mangi.eta.agent.media.ModelImageBudget.forProviderType(request.config.providerType)

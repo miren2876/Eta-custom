@@ -45,6 +45,7 @@ import androidx.compose.material.icons.rounded.Language
 import androidx.compose.material.icons.rounded.RocketLaunch
 import androidx.compose.material.icons.rounded.Terminal
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
@@ -143,6 +144,8 @@ import androidx.compose.runtime.setValue
 internal fun AgentChatBody(
     messages: List<AgentChatMessageUi>,
     modelPickerState: AgentModelPickerUiState,
+    /** 定制：当前会话 id；提问卡片按会话过滤，拿不到时也显示，避免提问被隐藏。 */
+    conversationId: String? = null,
     isCompacting: Boolean,
     isBranching: Boolean,
     input: String,
@@ -248,6 +251,7 @@ internal fun AgentChatBody(
     SpeechPlaybackHost {
         SpeechAutoReadAloud(messages = messages, isStreaming = isStreaming)
         AgentChatScaffold(
+            conversationId = conversationId,
             visibleMessages = visibleMessages,
             hasMessages = visibleMessages.isNotEmpty() || hasEarlierMessages,
             scrollState = scrollState,
@@ -322,6 +326,7 @@ internal fun AgentChatBody(
 @Composable
 @OptIn(ExperimentalLayoutApi::class)
 private fun AgentChatScaffold(
+    conversationId: String? = null,
     visibleMessages: List<AgentChatMessageUi>,
     hasMessages: Boolean,
     scrollState: LazyListState,
@@ -392,6 +397,7 @@ private fun AgentChatScaffold(
             AgentChatBottomBar(
                 input = input,
                 imeAvoidanceEnabled = !isDrawerOpen,
+                conversationId = conversationId,
                 isCompacting = isCompacting,
                 contextUsage = contextUsage,
                 showContextUsage = hasMessages,
@@ -1036,6 +1042,7 @@ internal fun resolveFinalResultMessageIds(
 @Composable
 private fun AgentChatBottomBar(
     imeAvoidanceEnabled: Boolean,
+    conversationId: String?,
     input: String,
     isCompacting: Boolean,
     contextUsage: AgentContextUsageUi,
@@ -1096,7 +1103,16 @@ private fun AgentChatBottomBar(
                 .windowInsetsPadding(bottomBarInsets)
                 .padding(top = 14.dp, start = 14.dp, end = 14.dp, bottom = 10.dp),
         ) {
-            AgentChatInputBar(
+            val promptRequests by io.github.mangi.eta.agent.prompt.AgentUserPrompt.state.collectAsState()
+            val pendingPrompt = promptRequests.firstOrNull {
+                it.conversationId == null || conversationId == null || it.conversationId == conversationId
+            }
+            if (pendingPrompt != null) {
+                io.github.mangi.eta.ui.components.AgentUserPromptCardContent(
+                    pendingPrompt,
+                    Modifier.fillMaxWidth(),
+                )
+            } else AgentChatInputBar(
                 input = input,
                 isCompacting = isCompacting,
                 contextUsage = contextUsage,
